@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Gift For Priya ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--blue:#8bd3ff;
+--gold:#f3d99d;
+--white:#f4f7ff;
+}
+
+body{
+min-height:100vh;
+background:#030817;
+color:white;
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+}
+
+#background{
+position:fixed;
+inset:0;
+z-index:-3;
+background:
+radial-gradient(ellipse at 50% 110%,#17477b 0%,transparent 55%),
+radial-gradient(ellipse at 10% 10%,#152e5b 0%,transparent 45%),
+linear-gradient(145deg,#020713,#0a1933,#020611);
+}
+
+#stars{
+position:fixed;
+inset:0;
+z-index:-2;
+pointer-events:none;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 9px #8bd3ff;
+animation:twinkle var(--speed) infinite ease-in-out;
+}
+
+@keyframes twinkle{
+0%,100%{opacity:.2;transform:scale(.7)}
+50%{opacity:1;transform:scale(1.8)}
+}
+
+.screen{
+min-height:100svh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:25px 16px;
+}
+
+.hidden{display:none!important}
+
+.panel{
+width:min(100%,520px);
+padding:38px 23px;
+text-align:center;
+border:1px solid #8bd3ff55;
+border-radius:27px;
+background:linear-gradient(145deg,#11294beF,#071326f5);
+box-shadow:0 0 65px #2484ce35,inset 0 0 35px #ffffff08;
+animation:appear 1s ease both;
+}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(30px) scale(.95)}
+to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.eyebrow{
+color:var(--gold);
+font-size:10px;
+letter-spacing:5px;
+margin-bottom:20px;
+}
+
+h1,h2,.name{
+font-family:'Cinzel',serif;
+}
+
+h1{
+font-size:clamp(30px,8vw,47px);
+color:#e8f5ff;
+text-shadow:0 0 25px #62baff88;
+}
+
+.subtitle{
+color:#a9c3e2;
+font-size:12px;
+line-height:2;
+margin:15px 0 25px;
+}
+
+.gold{color:var(--gold)}
+
+button{
+font-family:'Poppins',sans-serif;
+cursor:pointer;
+}
+
+.primary{
+border:1px solid #a7dcff;
+color:white;
+padding:15px 25px;
+border-radius:50px;
+background:linear-gradient(110deg,#164b84,#286eb9,#164b84);
+background-size:200%;
+font-size:11px;
+letter-spacing:1.5px;
+box-shadow:0 0 25px #399aff55;
+transition:.3s;
+}
+
+.primary:hover{
+transform:translateY(-4px) scale(1.03);
+box-shadow:0 0 35px #399aff99;
+background-position:100%;
+}
+
+/* GIFT BOX */
+
+.gift-area{
+margin:35px auto;
+width:190px;
+height:175px;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+
+.gift-glow{
+position:absolute;
+width:150px;
+height:150px;
+background:#53b5ff;
+border-radius:50%;
+filter:blur(60px);
+opacity:.23;
+animation:pulse 3s infinite;
+}
+
+@keyframes pulse{
+50%{opacity:.5;transform:scale(1.3)}
+}
+
+.gift{
+position:relative;
+width:135px;
+height:110px;
+cursor:pointer;
+animation:bob 2.5s ease-in-out infinite;
+filter:drop-shadow(0 15px 20px #0008);
+z-index:2;
+}
+
+@keyframes bob{
+50%{transform:translateY(-12px)}
+}
+
+.gift-body{
+position:absolute;
+bottom:0;
+width:135px;
+height:82px;
+border:1px solid #8bd3ff;
+border-radius:5px 5px 10px 10px;
+background:linear-gradient(120deg,#123d70,#286daf,#102b50);
+}
+
+.gift-body:before{
+content:"";
+position:absolute;
+left:56px;
+top:0;
+width:22px;
+height:100%;
+background:linear-gradient(90deg,#b9914d,#ffe6a2,#b9914d);
+}
+
+.gift-lid{
+position:absolute;
+top:13px;
+left:-8px;
+width:151px;
+height:28px;
+border:1px solid #b4e1ff;
+border-radius:5px;
+background:linear-gradient(120deg,#174b82,#3479b6,#174b82);
+transform-origin:left bottom;
+z-index:3;
+transition:transform 1s ease,opacity 1s ease;
+}
+
+.gift-lid:before{
+content:"";
+position:absolute;
+left:66px;
+width:18px;
+height:100%;
+background:linear-gradient(90deg,#b9914d,#ffe6a2,#b9914d);
+}
+
+.ribbon{
+position:absolute;
+top:-19px;
+left:48px;
+width:35px;
+height:24px;
+border:7px solid #f3d99d;
+border-radius:50% 50% 10% 50%;
+transform:rotate(-25deg);
+}
+
+.ribbon:after{
+content:"";
+position:absolute;
+left:10px;
+top:-5px;
+width:35px;
+height:24px;
+border:7px solid #f3d99d;
+border-radius:50% 50% 50% 10%;
+transform:rotate(50deg);
+}
+
+.gift.open{animation:none}
+.gift.open .gift-lid{
+transform:translate(40px,-90px) rotate(35deg);
+opacity:0;
+}
+
+/* PIN SCREEN */
+
+.pin-display{
+display:flex;
+justify-content:center;
+gap:16px;
+margin:27px 0;
+}
+
+.dot{
+width:13px;
+height:13px;
+border-radius:50%;
+border:1px solid #8bd3ff;
+transition:.2s;
+}
+
+.dot.filled{
+background:#8bd3ff;
+box-shadow:0 0 15px #8bd3ff;
+}
+
+.keypad{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+width:min(100%,280px);
+margin:auto;
+}
+
+.key{
+padding:15px;
+border:1px solid #8bd3ff44;
+border-radius:13px;
+color:white;
+background:#ffffff09;
+font-size:18px;
+transition:.2s;
+}
+
+.key:active{
+background:#286daf;
+transform:scale(.94);
+}
+
+.key.special{color:var(--gold)}
+
+.error{
+min-height:24px;
+color:#ff9eb2;
+font-size:12px;
+margin-top:17px;
+}
+
+/* FINAL REVEAL */
+
+.reveal{
+width:min(100%,660px);
+padding:37px 22px;
+text-align:center;
+border:1px solid #8bd3ff55;
+border-radius:27px;
+background:linear-gradient(145deg,#11294bef,#071326f7);
+box-shadow:0 0 70px #2484ce40;
+animation:appear 1s ease both;
+}
+
+.reveal h1{
+font-size:clamp(35px,9vw,60px);
+}
+
+.name{
+font-size:clamp(48px,13vw,78px);
+margin:10px 0;
+background:linear-gradient(90deg,#fff,#8bd3ff,#f3d99d,#fff);
+background-size:200%;
+color:transparent;
+background-clip:text;
+animation:shine 4s linear infinite;
+}
+
+@keyframes shine{
+to{background-position:200%}
+}
+
+.photo-frame{
+width:210px;
+height:210px;
+padding:6px;
+margin:25px auto;
+border-radius:50%;
+background:conic-gradient(#8bd3ff,#f3d99d,#347cba,#8bd3ff);
+box-shadow:0 0 35px #66baff66;
+animation:frameGlow 6s linear infinite;
+}
+
+@keyframes frameGlow{
+to{filter:hue-rotate(360deg)}
+}
+
+.photo-frame img{
+display:block;
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:50%;
+border:4px solid #08172d;
+}
+
+.wish{
+margin-top:27px;
+padding:25px 20px;
+border:1px solid #8bd3ff44;
+border-radius:18px;
+background:#ffffff08;
+text-align:left;
+color:#dceafa;
+font-size:13px;
+line-height:2;
+}
+
+.wish h2{
+text-align:center;
+color:#f3d99d;
+font-size:23px;
+margin-bottom:20px;
+}
+
+.wish p{margin-bottom:16px}
+
+.center{
+text-align:center;
+color:#a9d9ff;
+}
+
+.highlight{
+color:#f3d99d;
+text-shadow:0 0 12px #f3d99d55;
+}
+
+.last-message{
+margin-top:24px;
+padding:23px 15px;
+border-top:1px solid #8bd3ff44;
+text-align:center;
+}
+
+.last-message h2{
+color:#f3d99d;
+margin-bottom:12px;
+}
+
+.signature{
+font-family:'Cinzel',serif;
+color:#f3d99d;
+font-size:17px;
+margin-top:18px;
+}
+
+.footer{
+color:#7899c2;
+font-size:9px;
+letter-spacing:4px;
+margin-top:30px;
+}
+
+.particle{
+position:fixed;
+bottom:-25px;
+z-index:10;
+pointer-events:none;
+animation:rise var(--duration) linear forwards;
+}
+
+@keyframes rise{
+to{
+transform:translateY(-110vh) rotate(360deg);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="background"></div>
+<div id="stars"></div>
+
+<!-- FIRST SCREEN: GIFT -->
+
+<section class="screen" id="giftScreen">
+<div class="panel">
+
+<div class="eyebrow">✦ A SECRET GIFT AWAITS ✦</div>
+
+<h1>Something Special</h1>
+<h2 class="gold" style="margin-top:10px">Just For You</h2>
+
+<p class="subtitle">
+A little surprise has been wrapped<br>
+especially for someone wonderful.
+</p>
+
+<div class="gift-area">
+<div class="gift-glow"></div>
+
+<div class="gift" id="gift" onclick="openGift()">
+<div class="gift-lid">
+<div class="ribbon"></div>
+</div>
+<div class="gift-body"></div>
+</div>
+</div>
+
+<p class="subtitle">
+Tap the beautiful gift box to discover what's inside.
+</p>
+
+<button class="primary" onclick="openGift()">
+🎁 OPEN YOUR GIFT
+</button>
+
+<div class="footer">A LITTLE MAGIC IS WAITING</div>
+</div>
+</section>
+
+<!-- SECOND SCREEN: PIN -->
+
+<section class="screen hidden" id="pinScreen">
+<div class="panel">
+
+<div class="eyebrow">✧ SECRET ACCESS ✧</div>
+
+<h1>Unlock Your Gift</h1>
+
+<p class="subtitle">
+This surprise is protected by a special secret.<br>
+Enter your four-digit birthday PIN.
+</p>
+
+<div style="font-size:40px">🔐</div>
+
+<div class="pin-display">
+<span class="dot"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+</div>
+
+<div class="keypad">
+<button class="key" onclick="press(1)">1</button>
+<button class="key" onclick="press(2)">2</button>
+<button class="key" onclick="press(3)">3</button>
+<button class="key" onclick="press(4)">4</button>
+<button class="key" onclick="press(5)">5</button>
+<button class="key" onclick="press(6)">6</button>
+<button class="key" onclick="press(7)">7</button>
+<button class="key" onclick="press(8)">8</button>
+<button class="key" onclick="press(9)">9</button>
+<button class="key special" onclick="clearPin()">CLEAR</button>
+<button class="key" onclick="press(0)">0</button>
+<button class="key special" onclick="backspace()">⌫</button>
+</div>
+
+<div class="error" id="error"></div>
+
+<div class="footer">FOUR DIGITS · ONE SPECIAL SURPRISE</div>
+</div>
+</section>
+
+<!-- THIRD SCREEN: BIRTHDAY SURPRISE -->
+
+<section class="screen hidden" id="finalScreen">
+<main class="reveal">
+
+<div class="eyebrow">✧ THE SECRET IS UNLOCKED ✧</div>
+
+<h1>Happy Birthday</h1>
+
+<div class="name">Priya</div>
+
+<p class="subtitle">
+Today, the universe celebrates you. ♡
+</p>
+
+<div class="photo-frame">
+<img src="./priya.jpg" alt="Priya">
+</div>
+
+<div class="eyebrow">A MESSAGE FROM THE HEART</div>
+
+<div class="wish">
+
+<h2>Dear Priya, 💙</h2>
+
+<p>
+First of all, a very Happy Birthday to you!
+May this beautiful day bring you endless happiness,
+unforgettable memories, and countless reasons to smile.
+</p>
+
+<p>
+Your smile has something magical about it.
+It's the kind of smile that can make an ordinary
+moment feel extraordinary. I hope you always have
+a thousand reasons to keep smiling.
+</p>
+
+<p>
+And your eyes... they have a beauty that's
+difficult to describe in words. There's a special
+charm in them that makes them truly unforgettable.
+</p>
+
+<p>
+You're genuinely <span class="highlight">heavenly gorgeous</span>.
+Your beauty, your presence, and the little things
+that make you who you are deserve to be celebrated.
+</p>
+
+<p>
+May every dream you hold close slowly turn into
+reality. May you find happiness in little things,
+strength in difficult moments, and love in every
+beautiful chapter of your life.
+</p>
+
+<p>
+Never stop shining. Never stop believing in yourself.
+And most importantly, never lose that beautiful smile.
+</p>
+
+<p class="center">
+You deserve a birthday as wonderful as you are. ♡
+</p>
+
+<div class="last-message">
+<h2>One Last Wish ✨</h2>
+
+<p>
+May your new year of life be filled with
+magical beginnings, beautiful surprises,
+genuine happiness, and memories worth keeping forever.
+</p>
+
+<p class="highlight" style="margin-top:17px">
+Stay beautiful. Stay happy. Stay magical.
+</p>
+
+<div class="signature">
+Happy Birthday, Priya! ♡
+</div>
+</div>
+
+</div>
+
+<div class="footer">MADE WITH CARE · JUST FOR PRIYA</div>
+
+</main>
+</section>
+
+<script>
+
+/* STAR ANIMATION */
+
+const starBox=document.getElementById("stars");
+
+for(let i=0;i<120;i++){
+const s=document.createElement("span");
+s.className="star";
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+s.style.setProperty("--speed",(2+Math.random()*4)+"s");
+s.style.animationDelay=Math.random()*4+"s";
+starBox.appendChild(s);
+}
+
+/* FLOATING PARTICLES */
+
+function particles(){
+const icons=["✦","♡","✧","⋆","✧"];
+
+for(let i=0;i<18;i++){
+const p=document.createElement("span");
+p.className="particle";
+p.textContent=icons[Math.floor(Math.random()*icons.length)];
+
+p.style.left=Math.random()*100+"%";
+p.style.color=["#8bd3ff","#f3d99d","#ffffff"][Math.floor(Math.random()*3)];
+p.style.fontSize=(12+Math.random()*17)+"px";
+p.style.setProperty("--duration",(5+Math.random()*6)+"s");
+
+document.body.appendChild(p);
+
+setTimeout(()=>p.remove(),12000);
+}
+}
+
+setInterval(particles,5000);
+
+/* OPEN GIFT */
+
+let giftOpened=false;
+
+function openGift(){
+if(giftOpened)return;
+
+giftOpened=true;
+
+document.getElementById("gift").classList.add("open");
+
+particles();
+
+setTimeout(()=>{
+document.getElementById("giftScreen").classList.add("hidden");
+document.getElementById("pinScreen").classList.remove("hidden");
+window.scrollTo(0,0);
+},1100);
+}
+
+/* PIN */
+
+const correctPin="2010";
+let entered="";
+let checking=false;
+
+function updateDots(){
+document.querySelectorAll(".dot").forEach((dot,i)=>{
+dot.classList.toggle("filled",i<entered.length);
+});
+}
+
+function press(number){
+if(entered.length>=4 || checking)return;
+
+entered+=String(number);
+updateDots();
+
+document.getElementById("error").textContent="";
+
+if(entered.length===4){
+checking=true;
+setTimeout(checkPin,350);
+}
+}
+
+function clearPin(){
+if(checking)return;
+entered="";
+updateDots();
+document.getElementById("error").textContent="";
+}
+
+function backspace(){
+if(checking)return;
+entered=entered.slice(0,-1);
+updateDots();
+document.getElementById("error").textContent="";
+}
+
+function checkPin(){
+
+if(entered===correctPin){
+
+particles();
+
+document.getElementById("pinScreen").classList.add("hidden");
+document.getElementById("finalScreen").classList.remove("hidden");
+
+window.scrollTo({top:0,behavior:"smooth"});
+
+for(let i=0;i<5;i++){
+setTimeout(particles,i*400);
+}
+
+}else{
+
+document.getElementById("error").textContent=
+"✧ Wrong PIN! Please try again. ✧";
+
+entered="";
+updateDots();
+checking=false;
+}
+}
+
+</script>
+
+</body>
+</html>
